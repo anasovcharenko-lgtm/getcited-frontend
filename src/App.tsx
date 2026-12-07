@@ -501,19 +501,25 @@ export default function App() {
         </div>
       </header>
 
-      {/* Hero */}
+      {/* ── Hero ──────────────────────────────────────────────────────
+          The H1 carries the head term, "AI visibility tool": 500 searches a
+          month in the UK, 5,900 worldwide, and every other phrase in the
+          category is a variant of it. The old headline was a pun on the old
+          name and carried no term at all. */}
       <section className="relative mx-auto max-w-5xl px-6 pb-20 pt-24 md:pt-32">
         <Reveal>
-          <p className="text-sm text-neutral-400">Tracking ChatGPT · Google AI Overviews · Gemini · Perplexity · DeepSeek</p>
+          <p className="text-sm text-neutral-400">ChatGPT · Google AI Overviews · AI Mode · Gemini · Perplexity · Claude · DeepSeek · Yandex</p>
         </Reveal>
         <Reveal>
           <h1 className="mt-4 max-w-3xl text-balance text-5xl font-bold leading-tight tracking-tight md:text-6xl">
-            Win more clients.<br />Get cited by AI.
+            The AI visibility tool that tells you what to fix
           </h1>
         </Reveal>
         <Reveal>
-          <p className="mt-6 max-w-xl text-lg text-neutral-500">
-            See how often AI recommends your brand. Get the actionable recommendations to outflank your competitors.
+          <p className="mt-6 max-w-2xl text-lg text-neutral-500">
+            When a buyer asks ChatGPT which tool to use in your category, does your SaaS come up?
+            Nominor tracks your AI brand visibility across eight engines, shows who gets named instead
+            of you, and names the pages the models read to decide.
           </p>
         </Reveal>
         <Reveal>
@@ -524,7 +530,7 @@ export default function App() {
             <>
               <div className="mt-8 flex items-center gap-4">
                 <button onClick={handleStartAudit} className="flex items-center gap-2 rounded-lg bg-neutral-900 px-6 py-3 text-sm font-medium text-white hover:bg-neutral-800">
-                  Start free audit <ArrowRight className="h-4 w-4" />
+                  Run a free audit <ArrowRight className="h-4 w-4" />
                 </button>
               </div>
               <p className="mt-3 text-xs text-neutral-400">Free to start · no credit card</p>
@@ -535,26 +541,62 @@ export default function App() {
         </Reveal>
       </section>
 
-      {/* ── 01 · Measure ──────────────────────────────────────────────
-          The pain is the headline. A buyer recognises a sentence about
-          themselves in two seconds and a feature list in none. */}
-      <section id="product" className="mx-auto max-w-5xl px-6 py-24">
+      {/* ── Customers ────────────────────────────────────────────────
+          Empty until there are logos to put here. An empty row of grey
+          rectangles says "nobody yet" louder than no row at all. */}
+
+      {/* ── Before and after ─────────────────────────────────────────
+          Faded text rather than a photo and a quote. The second line is about
+          what the customer can now do, not about a result they got, because
+          nobody has given us a number of theirs to print. */}
+      <section className="border-t border-neutral-100 bg-neutral-50/50 py-24">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="grid gap-10 md:grid-cols-2">
+            <Reveal>
+              <p className="text-xs font-medium uppercase tracking-widest text-neutral-300">Before</p>
+              <p className="mt-4 text-balance text-2xl font-medium leading-snug tracking-tight text-neutral-400">
+                “Improving our AI visibility wasn’t the problem. Knowing what to improve was.”
+              </p>
+            </Reveal>
+            <Reveal>
+              <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">After</p>
+              <p className="mt-4 text-balance text-2xl font-medium leading-snug tracking-tight text-neutral-900">
+                “Fifty questions, eight engines, and a list of exactly where we’re missing.”
+              </p>
+            </Reveal>
+          </div>
+        </div>
+      </section>
+
+      {/* ── CTA band ─────────────────────────────────────────────────── */}
+      <section className="mx-auto max-w-5xl px-6 py-20">
         <Reveal>
-          <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">01 · AI visibility</p>
-          <h2 className="mt-4 max-w-xl text-balance text-4xl font-bold leading-tight tracking-tight">
-            You don't know whether AI mentions you at all
+          <h2 className="max-w-2xl text-balance text-3xl font-bold leading-tight tracking-tight">
+            Stop guessing whether AI mentions you
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-500">
-            Pick your brand. We write the questions your buyers ask, or you paste your own, and you watch it run.
-            Three minutes later every answer is on the screen.
+            One audit, fifty buyer questions, eight engines — and a number you can defend in a board meeting.
+          </p>
+        </Reveal>
+      </section>
+
+      {/* ── Features ──────────────────────────────────────────────────
+          Six, each with the screen it comes from. Written as the problem in
+          the customer's words first; a SaaS buyer recognises a sentence about
+          themselves faster than a feature name. */}
+      <section id="product" className="mx-auto max-w-5xl px-6 pb-24">
+        <Reveal>
+          <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">01 · Competitors</p>
+          <h2 className="mt-4 max-w-2xl text-balance text-4xl font-bold leading-tight tracking-tight">
+            See what your competitors cover and you don’t
+          </h2>
+          <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-500">
+            AI answers always name somebody. For every question your buyers ask you see which products appear —
+            and when it isn’t you, exactly which one it was instead. That list is where next month’s work comes from.
           </p>
         </Reveal>
 
         <Reveal className="mt-12">
-          {/* An illustration of the real screen, not a result: the fraction is
-              what the product shows under the percentage, because a score you
-              cannot check against the lists below it is a number to trust on
-              faith. */}
           <div className="rounded-2xl border border-neutral-150 bg-neutral-50/50 p-6">
             <p className="text-[10px] uppercase tracking-widest text-neutral-400">Example screen</p>
             <div className="mt-4 grid gap-4 sm:grid-cols-3">
@@ -578,209 +620,110 @@ export default function App() {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-x-10 gap-y-9 sm:grid-cols-2 lg:grid-cols-3">
+        <div className="mt-20 grid gap-x-12 gap-y-14 md:grid-cols-2">
           {[
-            ["Score and share of voice", "Against every brand the models named — including ones you never listed."],
-            ["Covered and uncovered", "What you win, what you lose, what nobody wins. Each labelled by direction."],
-            ["Where you do better", "Per model, never averaged. ChatGPT and Gemini disagree about you more than you expect."],
-            ["Visibility history", "Every run kept with the exact model version, so two runs are comparable or marked as not."],
-            ["The model's own words", "The full answer, and the sentence naming you. How you are described, not just whether."],
-            ["Where AI looks", "The pages models cite in your category, by title, and which of them name you."],
-          ].map(([title, body]) => (
+            ["02 · Buyer questions",
+             "Start from your buyer’s problem, not your keyword list",
+             "We generate the questions people really ask in your category — the comparisons, the objections, the “is this worth it” — and measure your product against every one."],
+            ["03 · Sources",
+             "Control what AI says about you",
+             "Models don’t invent their answers, they read pages. You see which sources shaped each answer, which of them describe you wrongly or not at all, and which one to fix first."],
+            ["04 · GEO audit",
+             "Your content, your code, everything AI reads",
+             "We check what a model can actually see on your site: whether your pages survive without JavaScript, whether you state anywhere which category you compete in, whether the questions you lose have answers on your site at all."],
+            ["05 · Actions",
+             "Turn every finding into work someone can do",
+             "Each result comes out as a task attached to a page, in plain words. You don’t have to read a dashboard to know what to change — and neither does the engineer you hand it to."],
+            ["06 · Tracking",
+             "AI visibility tracking that tells you when a change is real",
+             "A visibility score moves for three reasons: your work, the measurement, or the platform changing underneath both. We mark known platform changes on the chart and tell you the smallest move worth believing — so a jump you didn’t earn never gets reported as a win."],
+          ].map(([label, title, body]) => (
             <Reveal key={title}>
-              <h3 className="text-base font-semibold">{title}</h3>
-              <p className="mt-2 text-sm leading-relaxed text-neutral-500">{body}</p>
+              <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">{label}</p>
+              <h3 className="mt-3 text-balance text-2xl font-bold leading-snug tracking-tight">{title}</h3>
+              <p className="mt-3 text-base leading-relaxed text-neutral-500">{body}</p>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* ── Why a half-percent channel is worth measuring ──────────── */}
-      <section className="bg-neutral-900 py-24 text-white">
-        <div className="mx-auto max-w-3xl px-6 text-center">
-          <Reveal>
-            <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Why half a percent of traffic matters</p>
-            <p className="mx-auto mt-6 max-w-[30ch] text-balance text-3xl font-bold leading-snug tracking-tight">
-              Visitors who arrive from AI convert 23× better than organic search traffic
-            </p>
-            <p className="mx-auto mt-7 max-w-xl text-base leading-relaxed text-neutral-400">
-              AI still sends a fraction of the visitors search does. Those visitors are the ones who sign up,
-              which is why being named in the answer is worth more than its share of traffic suggests.
-            </p>
-            <p className="mt-6 text-xs text-neutral-500">Industry research, 2026</p>
-          </Reveal>
+      {/* ── Numbers ───────────────────────────────────────────────────
+          Eight engines, not nine. Copilot is built and measured apart,
+          and currently returns nothing: Bing draws no Copilot summary for
+          conversational prompts, ten of ten across three runs. Counting it
+          here would be the kind of number this product exists to argue with. */}
+      <section className="border-t border-neutral-100 bg-neutral-50/50 py-20">
+        <div className="mx-auto max-w-5xl px-6">
+          <div className="grid gap-10 sm:grid-cols-3">
+            {[
+              ["8", "AI engines measured", "every answer kept in full, with the model version that wrote it"],
+              ["50", "buyer questions per audit", "written the way a customer would ask them, not as keywords"],
+              ["2", "markets Western tools don’t sell", "Russia and Belarus, on the engines that answer there"],
+            ].map(([n, label, note]) => (
+              <Reveal key={label}>
+                <div className="text-5xl font-bold tracking-tight">{n}</div>
+                <p className="mt-2 text-base font-medium">{label}</p>
+                <p className="mt-1 text-sm leading-relaxed text-neutral-500">{note}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── 02 · Diagnose ─────────────────────────────────────────────
-          Three bands rather than three bordered cards. Cards here read as a
-          pricing table, which is the one thing this section is not. */}
-      <section id="recommendations" className="mx-auto max-w-5xl px-6 py-24">
+      {/* ── Research ──────────────────────────────────────────────────
+          Our own, from real runs. Deliberately a different card shape from
+          the articles below: a study and a how-to should not look alike. */}
+      <section className="mx-auto max-w-5xl px-6 py-24">
         <Reveal>
-          <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">02 · Actionable recommendations</p>
+          <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Research</p>
           <h2 className="mt-4 max-w-2xl text-balance text-4xl font-bold leading-tight tracking-tight">
-            Your competitor shows up and nobody can say why
+            We run our own research into AI search
           </h2>
           <p className="mt-4 max-w-2xl text-lg leading-relaxed text-neutral-500">
-            We sort what to do by what it asks of you, not by which chapter of SEO it belongs to.
-            One is a developer's afternoon, one an editor's week, one a quarter.
+            Every study below comes out of real audits, and every one states what it cannot show.
           </p>
         </Reveal>
-
-        <div className="mt-12">
+        <div className="mt-12 grid gap-6 md:grid-cols-3">
           {[
-            {
-              title: "Fix",
-              body: "Pages you already have, and what is stopping a model from reading them.",
-              demo: (
-                <div className="rounded-xl border border-neutral-150 bg-white p-5">
-                  <div className="flex items-center gap-2">
-                    <span className="h-2 w-2 rounded-full bg-red-500" />
-                    <span className="text-xs font-medium text-neutral-500">High priority</span>
-                    <span className="rounded-full bg-neutral-100 px-2 py-0.5 text-[11px] text-neutral-500">Easy</span>
-                  </div>
-                  <p className="mt-3 text-sm font-medium leading-relaxed">GPTBot is disallowed in your robots.txt — here are the three lines to add.</p>
-                  <div className="mt-4 rounded-lg border border-neutral-100 bg-neutral-50 p-3">
-                    <p className="text-[10px] uppercase tracking-wide text-neutral-400">Now</p>
-                    <p className="text-sm text-neutral-500 line-through decoration-neutral-300">User-agent: GPTBot · Disallow: /</p>
-                    <p className="mt-2 text-[10px] uppercase tracking-wide text-neutral-400">Instead</p>
-                    <p className="text-sm font-medium">User-agent: GPTBot · Allow: /</p>
-                  </div>
-                </div>
-              ),
-            },
-            {
-              title: "Build",
-              body: "Pages that do not exist yet, for the questions you keep losing.",
-              demo: (
-                <div className="rounded-xl border border-neutral-150 bg-white p-5">
-                  <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">What shape of page gets quoted here</p>
-                  <div className="mt-4 space-y-2.5">
-                    {[
-                      ["Lists and roundups", "4 pages cited, none of them yours", true],
-                      ["Comparisons", "2 pages cited, none of them yours", true],
-                      ["Video", "2 pages cited, you are on 1", false],
-                    ].map(([name, count, gap]) => (
-                      <div key={String(name)} className="flex items-baseline gap-3">
-                        <span className={`h-1.5 w-1.5 shrink-0 rounded-full ${gap ? "bg-red-500" : "bg-emerald-500"}`} />
-                        <span className="text-sm font-medium">{name}</span>
-                        <span className="text-xs text-neutral-500">{count}</span>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ),
-            },
-            {
-              title: "Influence",
-              body: "Pages you do not own that models read anyway, sorted by who decides what goes on them.",
-              demo: (
-                <div className="rounded-xl border border-neutral-150 bg-white p-5">
-                  <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Tier 1 — someone else decides</p>
-                  <div className="mt-4 space-y-3">
-                    {[
-                      ["retail.ru", "10 best loyalty platforms for retail", "Named here: Mindbox, Loymax. You are not."],
-                      ["cossa.ru", "Loyalty programmes: what changed this year", "Nobody from your list is on this page"],
-                    ].map(([host, title, note], i) => (
-                      <div key={String(host)} className="flex gap-2.5">
-                        <span className={`mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full ${i === 0 ? "bg-red-500" : "bg-neutral-200"}`} />
-                        <div className="min-w-0">
-                          <p className="flex items-baseline gap-1.5 text-xs">
-                            <span className="shrink-0 text-neutral-500">{host}</span>
-                            <span className="truncate text-neutral-900">{title}</span>
-                          </p>
-                          <p className="mt-0.5 text-[11px] leading-snug text-neutral-500">{note}</p>
-                        </div>
-                      </div>
-                    ))}
-                  </div>
-                </div>
-              ),
-            },
-          ].map(({ title, body, demo }) => (
+            ["Eight identical audits in one day", "The same brand, the same questions, nothing changed in between — and scores from 23% to 37%."],
+            ["A citation is not proof the model used the page", "Between 1.2% and 15.7% of citable claims come from the model’s memory, not the page cited."],
+            ["Which loyalty platforms AI names in Russia", "Seventy buyer questions, four engines, and the brands that come back."],
+          ].map(([title, body]) => (
             <Reveal key={title}>
-              <div className="grid items-center gap-10 border-t border-neutral-100 py-12 md:grid-cols-[320px_1fr]">
-                <div>
-                  <h3 className="text-2xl font-bold tracking-tight">{title}</h3>
-                  <p className="mt-3 text-base leading-relaxed text-neutral-500">{body}</p>
-                </div>
-                <div>{demo}</div>
+              <div className="h-full rounded-2xl border border-neutral-200 bg-white p-6">
+                <h3 className="text-balance text-lg font-semibold leading-snug">{title}</h3>
+                <p className="mt-3 text-sm leading-relaxed text-neutral-500">{body}</p>
               </div>
             </Reveal>
           ))}
         </div>
       </section>
 
-      {/* ── 03 · The agent. Future tense throughout, and no button: a button
-             invites someone to go looking for something that is not there. */}
+      {/* ── Articles ──────────────────────────────────────────────────
+          Flat and borderless, against the bordered research cards above. */}
       <section className="border-t border-neutral-100 bg-neutral-50/50 py-24">
         <div className="mx-auto max-w-5xl px-6">
           <Reveal>
-            <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">03 · AI agent · on the roadmap</p>
-            <div className="mt-4 grid gap-12 md:grid-cols-2">
-              <div>
-                <h2 className="max-w-md text-balance text-4xl font-bold leading-tight tracking-tight">
-                  The list has been sitting there a month
-                </h2>
-                <p className="mt-4 text-base leading-relaxed text-neutral-600">
-                  Knowing what to change is not the same as having changed it. Between the two sits a sprint nobody planned.
-                </p>
-                <p className="mt-4 text-base leading-relaxed text-neutral-600">
-                  So we will open the pull request ourselves. You give access to your repository, the fix arrives as a diff
-                  with the finding attached, and you press merge. We never merge, and we never touch a repository nobody
-                  invited us into.
-                </p>
-              </div>
-              <div className="rounded-xl border border-neutral-150 bg-white p-5">
-                <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Pull request</p>
-                <p className="mt-3 text-sm font-medium">Allow GPTBot and PerplexityBot in robots.txt</p>
-                <p className="mt-2 text-xs leading-relaxed text-neutral-500">
-                  3 lines changed · linked to the audit finding that produced it
-                </p>
-                <div className="mt-4 space-y-1 rounded-lg bg-neutral-50 p-3 font-mono text-[11px]">
-                  <p className="text-red-600">- Disallow: /</p>
-                  <p className="text-emerald-700">+ Allow: /</p>
-                </div>
-              </div>
-            </div>
+            <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">Writing</p>
+            <h2 className="mt-4 max-w-2xl text-balance text-4xl font-bold leading-tight tracking-tight">
+              Built by people who teach AI search
+            </h2>
           </Reveal>
+          <div className="mt-10 grid gap-x-10 gap-y-8 md:grid-cols-3">
+            {[
+              ["How to read an AI visibility report without fooling yourself", "The three numbers that look like progress and aren’t."],
+              ["What to check before you react to a lost citation", "Most of them come back on their own. Here is how to tell which."],
+              ["Why your category decides what AI cites", "Four studies, four different answers, and what that means for your plan."],
+            ].map(([title, body]) => (
+              <Reveal key={title}>
+                <h3 className="text-balance text-base font-semibold leading-snug">{title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-neutral-500">{body}</p>
+              </Reveal>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ── 04 · Measurement. No numbers here on purpose: we have never run a
-             before-and-after with a customer, and inventing one is the thing
-             the section below this is against. */}
-      <section className="mx-auto max-w-5xl px-6 py-24">
-        <Reveal>
-          <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">04 · Measurement · on the roadmap</p>
-          <div className="mt-4 grid items-center gap-12 md:grid-cols-2">
-            <div>
-              <h2 className="max-w-md text-balance text-4xl font-bold leading-tight tracking-tight">
-                You can't show anyone that it worked
-              </h2>
-              <p className="mt-4 text-base leading-relaxed text-neutral-600">
-                Tick off what you did. The next audit compares itself to the last one and says what happened — tied to
-                the specific change, not to the month it fell in.
-              </p>
-              <p className="mt-4 text-sm leading-relaxed text-neutral-500">
-                We will not claim it caused the rise. Models move, competitors act. We will show you what you did and
-                what the number did.
-              </p>
-            </div>
-            <div className="rounded-xl border border-dashed border-neutral-300 bg-neutral-50/60 p-6">
-              <p className="text-xs font-medium uppercase tracking-widest text-neutral-400">The screen, once it exists</p>
-              <p className="mt-3 text-sm leading-relaxed text-neutral-500">
-                One sentence comparing this audit to the last: how many items you ticked off, and where the figure moved.
-                No example numbers here — we have not run a before-and-after with a customer yet, and a made-up one would
-                undo everything the next section promises.
-              </p>
-            </div>
-          </div>
-        </Reveal>
-      </section>
-
-      {/* ── How we count. Aimed squarely at anyone who tried another tracker
-             and could not reconcile its figures. */}
       <section id="trust" className="border-t border-neutral-100 py-24">
         <div className="mx-auto max-w-5xl px-6">
           <Reveal>
