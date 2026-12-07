@@ -25,7 +25,6 @@ type AuditRow = {
   language: string | null;
   brand_size: string | null;
   models_used: Record<string, string> | null;
-  payload: AuditData | null;
 };
 
 type Project = { brand: string; runs: AuditRow[] };
@@ -81,7 +80,7 @@ type Strings = {
   empty: string; loading: string;
   runs: (n: number) => string;
   lastRun: string; score: string; prompts: string;
-  open: string; rerun: string; rerunning: string;
+  open: string; opening: string; rerun: string; rerunning: string;
   noPayload: string; failed: string;
   samePrompts: (n: number) => string;
   nameRun: string; namePlaceholder: string; nameSaveFailed: string;
@@ -97,7 +96,7 @@ const STR: Record<"en" | "ru", Strings> = {
     back: "Back", empty: "No audits yet. Run one and it will appear here.",
     loading: "Loading…", runs: (n) => `${n} audit${n === 1 ? "" : "s"}`,
     lastRun: "Last run", score: "Visibility", prompts: "prompts",
-    open: "Open", rerun: "Run again", rerunning: "Measuring…",
+    open: "Open", opening: "Opening…", rerun: "Run again", rerunning: "Measuring…",
     noPayload: "Saved before results were kept — this one cannot be reopened.",
     failed: "Could not run it. Try again.",
     samePrompts: (n) => `Runs the same ${n} prompt${n === 1 ? "" : "s"} as last time, so the two are comparable.`,
@@ -116,7 +115,7 @@ const STR: Record<"en" | "ru", Strings> = {
     back: "Назад", empty: "Аудитов пока нет. Прогоните один — он появится здесь.",
     loading: "Загружаем…", runs: (n) => `${n} ${n === 1 ? "аудит" : n < 5 ? "аудита" : "аудитов"}`,
     lastRun: "Последний прогон", score: "Видимость", prompts: "промптов",
-    open: "Открыть", rerun: "Прогнать заново", rerunning: "Измеряем…",
+    open: "Открыть", opening: "Открываем…", rerun: "Прогнать заново", rerunning: "Измеряем…",
     noPayload: "Сохранён до того, как мы начали хранить результаты — этот открыть нельзя.",
     failed: "Не удалось прогнать. Попробуйте ещё раз.",
     samePrompts: (n) => `Прогонит те же ${n} ${n === 1 ? "промпт" : n < 5 ? "промпта" : "промптов"}, что и в прошлый раз — чтобы результаты можно было сравнить.`,
@@ -143,6 +142,7 @@ export function Projects({ lang = "en", onBack, onOpen }: {
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [editing, setEditing] = useState<string | null>(null);
+  const [opening, setOpening] = useState<string | null>(null);
 
   /* Written straight to the row, not through the API.
 
@@ -165,6 +165,24 @@ export function Projects({ lang = "en", onBack, onOpen }: {
     }
   };
 
+  /* The list no longer carries payloads, so opening one fetches it. One row,
+     on a click the person is already waiting on, instead of every row on a
+     page load they are not. */
+  const fetchPayload = async (id: AuditRow["id"]): Promise<AuditData | null> => {
+    const { data, error: err } = await supabase
+      .from("audits").select("payload").eq("id", id).maybeSingle();
+    if (err) console.error("payload fetch failed", err);
+    return ((data as { payload: AuditData | null } | null)?.payload) ?? null;
+  };
+
+  const openAudit = async (id: AuditRow["id"]) => {
+    setOpening(String(id));
+    const payload = await fetchPayload(id);
+    setOpening(null);
+    if (!payload) { setError(t.noPayload); return; }
+    onOpen(payload, id);
+  };
+
   useEffect(() => {
     let cancelled = false;
     (async () => {
@@ -173,7 +191,12 @@ export function Projects({ lang = "en", onBack, onOpen }: {
         if (!user) { if (!cancelled) setProjects([]); return; }
         const { data: rows } = await supabase
           .from("audits")
-          .select("id, brand, created_at, visibility_score, total_prompts, country, language, brand_size, payload, name, models_used")
+          /* Deliberately without `payload`. It is the whole audit — every
+             answer from every engine — and this list shows a score and a date.
+             Two hundred rows of it was tens of megabytes fetched to render
+             numbers, and raising the stored answer cap would have multiplied
+             that. It is fetched per audit, when one is opened. */
+          .select("id, brand, created_at, visibility_score, total_prompts, country, language, brand_size, name, models_used")
           .eq("user_id", user.id)
           .order("created_at", { ascending: false })
           .limit(200);
@@ -234,7 +257,12 @@ export function Projects({ lang = "en", onBack, onOpen }: {
         ((rows || []) as { prompt: string }[]).map((r) => r.prompt)));
       if (prompts.length === 0) { setError(t.noPayload); return; }
 
-      const rivals = (last.payload?.competitor_ranking || [])
+      /* The rivals, the site and the engine list all come from the previous
+         run, so a re-run repeats the same measurement rather than a new one.
+         The list query no longer carries payloads, so fetch this one. */
+      const prev = await fetchPayload(last.id);
+
+      const rivals = (prev?.competitor_ranking || [])
         .filter((c) => !c.is_your_brand)
         .map((c) => ({ name: c.name, website: c.domain ? `https://${c.domain}` : "" }));
 
@@ -243,11 +271,11 @@ export function Projects({ lang = "en", onBack, onOpen }: {
         body: JSON.stringify({
           brand: project.brand,
           competitor_list: rivals,
-          website: last.payload?.brand_domain ? `https://${last.payload.brand_domain}` : "",
+          website: prev?.brand_domain ? `https://${prev.brand_domain}` : "",
           country: last.country || "US",
           language: last.language || "",
           brand_size: last.brand_size || "",
-          models: last.payload?.models_run || [],
+          models: prev?.models_run || [],
           custom_prompts: prompts,
         }),
       });
@@ -327,14 +355,11 @@ export function Projects({ lang = "en", onBack, onOpen }: {
                   </div>
 
                   <div className="mt-4 flex flex-wrap items-center gap-2">
-                    {last.payload ? (
-                      <button onClick={() => onOpen(last.payload as AuditData, last.id)}
-                        className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-medium text-white hover:bg-neutral-800">
-                        {t.open}
-                      </button>
-                    ) : (
-                      <span className="text-xs text-neutral-400">{t.noPayload}</span>
-                    )}
+                    <button onClick={() => openAudit(last.id)}
+                      disabled={opening === String(last.id)}
+                      className="rounded-lg bg-neutral-900 px-4 py-2 text-xs font-medium text-white hover:bg-neutral-800 disabled:opacity-50">
+                      {opening === String(last.id) ? t.opening : t.open}
+                    </button>
                     {count > 0 && (
                       <button onClick={() => rerun(p)} disabled={busy === p.brand}
                         className="rounded-lg border border-neutral-200 px-4 py-2 text-xs font-medium text-neutral-600 hover:border-neutral-900 hover:text-neutral-900 disabled:opacity-50">
@@ -366,8 +391,8 @@ export function Projects({ lang = "en", onBack, onOpen }: {
                           ) : (
                             <>
                               <button
-                                onClick={() => r.payload && onOpen(r.payload, r.id)}
-                                disabled={!r.payload}
+                                onClick={() => openAudit(r.id)}
+                                disabled={opening === String(r.id)}
                                 className="min-w-0 flex-1 truncate text-left hover:text-neutral-900 disabled:opacity-50">
                                 {runLabel(r, t, fmt)}
                               </button>
@@ -378,7 +403,7 @@ export function Projects({ lang = "en", onBack, onOpen }: {
                                 <Pencil className="h-3 w-3" />
                               </button>
                               <span className="flex shrink-0 items-center gap-1 tabular-nums">
-                                {r.visibility_score ?? "—"}% {r.payload && <ChevronRight className="h-3 w-3" />}
+                                {r.visibility_score ?? "—"}% <ChevronRight className="h-3 w-3" />
                               </span>
                             </>
                           )}
