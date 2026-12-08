@@ -502,17 +502,22 @@ export default function App() {
       </header>
 
       {/* ── Hero ──────────────────────────────────────────────────────
-          The H1 carries the head term, "AI visibility tool": 500 searches a
-          month in the UK, 5,900 worldwide, and every other phrase in the
-          category is a variant of it. The old headline was a pun on the old
-          name and carried no term at all. */}
+          The headline keeps the rhythm of the old one and drops the pun it
+          was built on: "cited" was wordplay on the old name, and "named" is
+          what we actually measure — which is also what Nominor means.
+
+          The head term, "AI visibility tool" (500/mo UK, 5,900 worldwide),
+          lives in the title tag and in the line above the headline. It does
+          not need to be in the H1, and forcing it there cost the page its
+          voice for no ranking we don't already get. */}
       <section className="relative mx-auto max-w-5xl px-6 pb-20 pt-24 md:pt-32">
         <Reveal>
-          <p className="text-sm text-neutral-400">ChatGPT · Google AI Overviews · AI Mode · Gemini · Perplexity · Claude · DeepSeek · Yandex</p>
+          <p className="text-sm font-medium text-neutral-500">AI visibility tracking across eight engines</p>
+          <p className="mt-1 text-xs text-neutral-400">ChatGPT · Google AI Overviews · AI Mode · Gemini · Perplexity · Claude · DeepSeek · Yandex</p>
         </Reveal>
         <Reveal>
-          <h1 className="mt-4 max-w-3xl text-balance text-5xl font-bold leading-tight tracking-tight md:text-6xl">
-            The AI visibility tool that tells you what to fix
+          <h1 className="mt-5 max-w-3xl text-balance text-5xl font-bold leading-tight tracking-tight md:text-6xl">
+            Win more clients.<br />Get named by AI.
           </h1>
         </Reveal>
         <Reveal>
