@@ -1,0 +1,9 @@
+# Everything here is meant to be read, by search engines and by the engines
+# that answer questions. The only reason this file exists is the Sitemap line
+# and the fact that its absence is itself a finding: a site with no robots.txt
+# is fine, but a site whose owner has never looked at one usually has not
+# checked the rest of the crawl path either.
+User-agent: *
+Allow: /
+
+Sitemap: https://trynominor.com/sitemap.xml

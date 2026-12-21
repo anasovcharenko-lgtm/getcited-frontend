@@ -1,0 +1,99 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  Built from the routes in src/main.tsx, not from the links in index.html,
+  which list only a third of them.
+
+  Deliberately absent: /privacy, /terms, /cookies and their /ru twins. Those
+  are <Navigate replace> redirects to /legal/..., so they are not addresses in
+  their own right and a sitemap full of redirects is a sitemap Google stops
+  trusting. The dashboard and project pages are absent for the opposite
+  reason: they are behind a sign-in and have nothing to show a crawler.
+
+  /ru/legal/consent has no English twin because no English consent document
+  exists — see LEGAL_DOCS in src/legal/content.ts. It is listed alone rather
+  than paired with a page that would not answer to it.
+-->
+<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"
+        xmlns:xhtml="http://www.w3.org/1999/xhtml">
+
+  <url>
+    <loc>https://trynominor.com/</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/"/>
+  </url>
+  <url>
+    <loc>https://trynominor.com/ru</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/"/>
+  </url>
+
+  <url>
+    <loc>https://trynominor.com/keywords</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/keywords"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru/keywords"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/keywords"/>
+  </url>
+  <url>
+    <loc>https://trynominor.com/ru/keywords</loc>
+    <lastmod>2026-12-08</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/keywords"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru/keywords"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/keywords"/>
+  </url>
+
+  <url>
+    <loc>https://trynominor.com/legal/privacy</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/legal/privacy"/>
+  </url>
+  <url>
+    <loc>https://trynominor.com/ru/legal/privacy</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru/legal/privacy"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/legal/privacy"/>
+  </url>
+
+  <url>
+    <loc>https://trynominor.com/legal/terms</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/legal/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru/legal/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/legal/terms"/>
+  </url>
+  <url>
+    <loc>https://trynominor.com/ru/legal/terms</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/legal/terms"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru/legal/terms"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/legal/terms"/>
+  </url>
+
+  <url>
+    <loc>https://trynominor.com/legal/cookies</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/legal/cookies"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru/legal/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/legal/cookies"/>
+  </url>
+  <url>
+    <loc>https://trynominor.com/ru/legal/cookies</loc>
+    <lastmod>2026-12-07</lastmod>
+    <xhtml:link rel="alternate" hreflang="en" href="https://trynominor.com/legal/cookies"/>
+    <xhtml:link rel="alternate" hreflang="ru" href="https://trynominor.com/ru/legal/cookies"/>
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://trynominor.com/legal/cookies"/>
+  </url>
+
+  <url>
+    <loc>https://trynominor.com/ru/legal/consent</loc>
+    <lastmod>2026-12-07</lastmod>
+  </url>
+
+</urlset>
