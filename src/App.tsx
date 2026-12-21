@@ -823,8 +823,8 @@ export default function App() {
               cost_model.py in the repo for the arithmetic. */}
           {[
             { name: "Free", price: "$0", period: "one run", features: ["1 brand", "10 prompts", "ChatGPT + Perplexity", "One audit, no card"], cta: "Start free" },
-            { name: "Solo", price: "$39", period: "/month", features: ["1 brand", "25 prompts", "All 5 models", "Weekly re-runs", "Page check + keyword research", "Sources behind every answer"], cta: "Get started" },
-            { name: "Growth", price: "$99", period: "/month", features: ["1 brand", "50 prompts", "All 5 models", "Weekly re-runs", "Competitor tracking", "History + CSV export"], cta: "Go Growth", highlight: true },
+            { name: "Solo", price: "$39", period: "/month", features: ["1 brand", "25 prompts", "All 8 engines", "Weekly re-runs", "Page check + keyword research", "Sources behind every answer"], cta: "Get started" },
+            { name: "Growth", price: "$99", period: "/month", features: ["1 brand", "50 prompts", "All 8 engines", "Weekly re-runs", "Competitor tracking", "History + CSV export"], cta: "Go Growth", highlight: true },
           ].map((plan) => (
             <div key={plan.name} className={`flex flex-col rounded-2xl border p-6 ${"highlight" in plan && plan.highlight ? "border-neutral-900 bg-neutral-900 text-white" : "border-neutral-200 bg-white"}`}>
               <p className={`text-xs font-medium ${"highlight" in plan && plan.highlight ? "text-neutral-400" : "text-neutral-500"}`}>{plan.name}</p>
@@ -846,7 +846,7 @@ export default function App() {
           <div>
             <p className="text-sm font-medium">Agency — $299/month</p>
             <p className="mt-1 text-sm text-neutral-500">
-              5 brands, 50 prompts each, all 5 models, weekly. For running GEO work on clients rather than one brand of your own.
+              5 brands, 50 prompts each, all 8 engines, weekly. For running GEO work on clients rather than one brand of your own.
             </p>
           </div>
           <a href="#waitlist" className="mt-4 inline-block rounded-lg bg-neutral-900 px-5 py-2.5 text-sm font-medium text-white hover:bg-neutral-800 sm:mt-0">Join the waitlist</a>
@@ -872,7 +872,7 @@ export default function App() {
             },
             {
               q: "Which models do you ask?",
-              a: "ChatGPT, Gemini, Perplexity, DeepSeek and Google AI Overview. We name them because \u201call the major models\u201d is not a measurement. Each run records the exact version that answered.",
+              a: "ChatGPT, Gemini, Perplexity, Claude, DeepSeek, Google AI Overview, Google AI Mode and \u042f\u043d\u0434\u0435\u043a\u0441 \u041d\u0435\u0439\u0440\u043e \u2014 eight that answer. Copilot is measured too and scored on its own, because Bing draws no summary for a conversational question. We name them because \u201call the major models\u201d is not a measurement. Each run records the exact version that answered.",
             },
             {
               q: "Why does being named by ChatGPT not mean being named elsewhere?",

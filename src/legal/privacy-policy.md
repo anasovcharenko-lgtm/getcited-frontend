@@ -131,7 +131,6 @@ restricts them to acting on our instructions.
 | Google | Sign-in | United States and global |
 | OpenAI | AI model queries | United States |
 | Stripe | Payments | United Kingdom, Ireland and United States |
-| [ANALYTICS, if used] | Usage analytics | — |
 
 We do not sell your data. We do not share it with advertisers. We do not trade
 it, rent it, or hand it to data brokers.
