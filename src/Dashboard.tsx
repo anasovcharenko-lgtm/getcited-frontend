@@ -104,6 +104,38 @@ const NO_ANSWER: ModelMentionInfo = {
 export const infoFor = (r: AuditResult, key: ModelName): ModelMentionInfo =>
   (r[key] as ModelMentionInfo | undefined) ?? NO_ANSWER;
 
+/* One character where an answer used to be, for the rows sent to
+   /audit/add-models and /audit/extend.
+
+   Those endpoints read three things out of the rows: the prompt, which models
+   each row carries, and whether each of those has an answer. They never read
+   the answer. The backend says so in aggregate_audit — the raw answers are
+   discarded before the merge, and the numbers come from flags that were
+   settled when the answer was first parsed.
+
+   The browser sent every answer anyway. At fifty prompts, nine models and a
+   twelve-thousand-character cap that is roughly five megabytes of request
+   body, posted to ask which blocks are empty. On 29 December it came back 502,
+   which the browser reported as a CORS failure because a proxy error carries
+   no CORS headers — three hours of looking in the wrong place.
+
+   A placeholder preserves the only property the server tests. Keep it
+   non-empty and keep it short. */
+const ANSWER_PLACEHOLDER = "·";
+
+export const withoutAnswers = (rows: AuditResult[]): AuditResult[] =>
+  rows.map((row) => {
+    const out = { ...row } as unknown as Record<string, unknown>;
+    for (const { key } of MODELS) {
+      const block = (row as unknown as Record<string, unknown>)[key] as
+        ModelMentionInfo | undefined;
+      if (!block) continue;
+      out[key] = { ...block,
+                   answer: (block.answer || "").trim() ? ANSWER_PLACEHOLDER : "" };
+    }
+    return out as unknown as AuditResult;
+  });
+
 /* Which models this particular run used. `models_run` is what the backend
    divided its scores by; the fallback reads the results themselves for runs
    saved before that field existed. */
@@ -4063,7 +4095,7 @@ export function Dashboard({ data: raw, onBack, onProjects, lang: initialLang = "
           country: data.country || "US",
           language: data.language || "",
           add_models: want,
-          previous_results: data.results,
+          previous_results: withoutAnswers(data.results),
           previous_citations: data.citations,
         }),
       });
@@ -4072,7 +4104,29 @@ export function Dashboard({ data: raw, onBack, onProjects, lang: initialLang = "
         setRetryError(next?.detail || next?.error || t.retryModelsFailed);
         return;
       }
-      const merged: AuditData = { ...data, ...next, recommendations: data.recommendations };
+      // The rows that come back carry the placeholder answers we sent, so they
+      // cannot replace the ones on screen. Take the new models' blocks out of
+      // them and graft those onto the rows already held, which is the same
+      // operation the server performs on its copy — and the reason the copy
+      // never needed the text in the first place.
+      const addedKeys: string[] = Array.isArray(next.added_models) && next.added_models.length
+        ? next.added_models : want;
+      const fresh = new Map<string, Record<string, unknown>>();
+      for (const row of (next.results as AuditResult[])) {
+        fresh.set((row.prompt || "").trim().toLowerCase(),
+                  row as unknown as Record<string, unknown>);
+      }
+      const results = data.results.map((row) => {
+        const incoming = fresh.get((row.prompt || "").trim().toLowerCase());
+        if (!incoming) return row;
+        const out = { ...row } as unknown as Record<string, unknown>;
+        for (const key of addedKeys) {
+          if (incoming[key]) out[key] = incoming[key];
+        }
+        return out as unknown as AuditResult;
+      });
+      const merged: AuditData = { ...data, ...next, results,
+                                  recommendations: data.recommendations };
       setExtendedData(merged);
 
       if (auditId && Array.isArray(next.added_models) && next.added_models.length) {
@@ -4108,7 +4162,7 @@ export function Dashboard({ data: raw, onBack, onProjects, lang: initialLang = "
           language: data.language || "",
           models: data.models_run || [],
           extra_prompts: lines,
-          previous_results: data.results,
+          previous_results: withoutAnswers(data.results),
           previous_citations: data.citations,
         }),
       });
@@ -4117,8 +4171,17 @@ export function Dashboard({ data: raw, onBack, onProjects, lang: initialLang = "
         setAddError(next?.detail || next?.error || t.addPromptsFailed);
         return;
       }
+      // The old rows come back carrying the placeholders we sent, so the full
+      // text has to come from the copy on screen. The server's ordering is
+      // kept: a row it returns that we already hold is swapped for ours, and a
+      // row we do not hold is one of the prompts just added.
+      const held = new Map(data.results.map(
+        (r) => [(r.prompt || "").trim().toLowerCase(), r]));
+      const results = (next.results as AuditResult[]).map(
+        (r) => held.get((r.prompt || "").trim().toLowerCase()) ?? r);
       // Recommendations are not regenerated by an extend, so keep the ones we have.
-      const merged: AuditData = { ...next, recommendations: data.recommendations };
+      const merged: AuditData = { ...next, results,
+                                  recommendations: data.recommendations };
       setExtendedData(merged);
       setAddText("");
       setAddOpen(false);
